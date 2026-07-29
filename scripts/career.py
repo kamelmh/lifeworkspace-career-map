@@ -9,8 +9,13 @@ import csv
 import json
 import os
 import sys
+import io
 from datetime import datetime, timedelta
 from pathlib import Path
+
+# Fix encoding for Windows console
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 # Paths
 BASE_DIR = Path(__file__).parent.parent
@@ -33,9 +38,9 @@ RESET = "\033[0m"
 
 def cmd_status(args):
     """Show career status overview."""
-    print(f"\n{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}")
-    print(f"{BOLD}  LIFEWORKSPACE CAREER MAP — STATUS{RESET}")
-    print(f"{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}\n")
+    print(f"\n{BOLD}{BLUE}{'='*50}{RESET}")
+    print(f"{BOLD}  LIFEWORKSPACE CAREER MAP -- STATUS{RESET}")
+    print(f"{BOLD}{BLUE}{'='*50}{RESET}\n")
 
     # Identity
     print(f"{BOLD}Identity:{RESET}")
@@ -81,9 +86,9 @@ def cmd_status(args):
 
 def cmd_cvs(args):
     """List all CV versions."""
-    print(f"\n{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}")
+    print(f"\n{BOLD}{BLUE}{'='*50}{RESET}")
     print(f"{BOLD}  CV VERSIONS{RESET}")
-    print(f"{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}\n")
+    print(f"{BOLD}{BLUE}{'='*50}{RESET}\n")
 
     cv_files = list(CV_DIR.glob("*.md"))
     if not cv_files:
@@ -101,9 +106,9 @@ def cmd_cvs(args):
 
 def cmd_gaps(args):
     """Show what's missing before applying."""
-    print(f"\n{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}")
-    print(f"{BOLD}  GAPS — What's Missing{RESET}")
-    print(f"{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}\n")
+    print(f"\n{BOLD}{BLUE}{'='*50}{RESET}")
+    print(f"{BOLD}  GAPS -- What's Missing{RESET}")
+    print(f"{BOLD}{BLUE}{'='*50}{RESET}\n")
 
     gaps_file = DOCS_DIR / "GAPS.md"
     if gaps_file.exists():
@@ -201,9 +206,9 @@ def cmd_lettre(args):
 
 def cmd_deadlines(args):
     """Show upcoming deadlines."""
-    print(f"\n{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}")
+    print(f"\n{BOLD}{BLUE}{'='*50}{RESET}")
     print(f"{BOLD}  UPCOMING DEADLINES{RESET}")
-    print(f"{BOLD}{BLUE}═══════════════════════════════════════════════{RESET}\n")
+    print(f"{BOLD}{BLUE}{'='*50}{RESET}\n")
 
     today = datetime.now()
     deadlines = [
